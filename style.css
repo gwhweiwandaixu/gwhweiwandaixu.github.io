@@ -1,0 +1,143 @@
+/* ===== Version A: Full-page Particle Background ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* --- Hidden camera --- */
+#webcam, #mp-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 1px; height: 1px; opacity: 0; pointer-events: none;
+}
+
+/* --- 3D Background --- */
+#particle-bg {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 0;
+}
+
+/* --- Content Layer --- */
+.content-layer {
+  position: relative; z-index: 10;
+}
+
+/* --- Hero --- */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; padding: 2rem;
+}
+.hero-inner { max-width: 700px; }
+.hero-title {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  background: linear-gradient(135deg, #64b5f6, #ce93d8, #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.3em;
+}
+.hero-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 0.8em;
+}
+.hero-desc {
+  font-size: 1.05rem; color: rgba(255,255,255,0.55);
+  margin-bottom: 2em;
+}
+.hero-cta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-primary, .btn-outline {
+  padding: 14px 36px; border-radius: 50px;
+  font-size: 1.05rem; font-weight: 600;
+  cursor: pointer; transition: all 0.3s;
+  border: none;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #4a9eff, #7c4dff);
+  color: #fff; box-shadow: 0 4px 24px rgba(74,158,255,0.35);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(74,158,255,0.5); }
+.btn-outline {
+  background: transparent; color: #fff;
+  border: 2px solid rgba(255,255,255,0.35);
+}
+.btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+.hero-hint {
+  margin-top: 2em; font-size: 0.9rem;
+  color: rgba(255,255,255,0.4);
+}
+
+/* --- Glass Card Panels --- */
+.panel {
+  min-height: 50vh; display: flex; align-items: center; justify-content: center;
+  padding: 4rem 2rem;
+}
+.glass-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 24px; padding: 3rem;
+  max-width: 960px; width: 100%;
+}
+.glass-card h2 {
+  font-size: 2rem; margin-bottom: 1em;
+  background: linear-gradient(135deg, #81d4fa, #b39ddb);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.glass-card p { color: rgba(255,255,255,0.75); line-height: 1.8; font-size: 1.05rem; }
+
+/* --- Stats --- */
+.stats-row { display: flex; gap: 2rem; justify-content: center; margin-top: 2rem; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat span { display: block; font-size: 2.5rem; font-weight: 900; color: #81d4fa; }
+.stat { color: rgba(255,255,255,0.6); }
+
+/* --- Majors Grid --- */
+.majors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.major-item {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 1.5rem;
+  transition: all 0.3s;
+}
+.major-item:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.2); transform: translateY(-2px); }
+.major-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.major-item h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: #e0e0e0; }
+.major-item p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* --- Campus Grid --- */
+.campus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.campus-item {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 1.5rem; text-align: center;
+}
+.campus-item h3 { color: #e0e0e0; margin-bottom: 0.5rem; }
+
+/* --- Admission --- */
+.admission-info p { padding: 0.4rem 0; color: rgba(255,255,255,0.7); }
+
+/* --- Footer --- */
+footer {
+  text-align: center; padding: 3rem 2rem;
+  color: rgba(255,255,255,0.35); font-size: 0.9rem;
+}
+
+/* --- Gesture Hint Bar --- */
+#gesture-hint {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+  z-index: 50; pointer-events: none;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px; padding: 8px 22px;
+  font-size: 0.85rem; color: rgba(255,255,255,0.6);
+}

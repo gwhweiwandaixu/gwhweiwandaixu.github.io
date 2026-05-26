@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蚌埠学院 — 2026招生宣传</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js"></script>
+</head>
+<body>
+  <!-- Hidden camera elements -->
+  <video id="webcam" autoplay playsinline></video>
+  <canvas id="mp-canvas"></canvas>
+
+  <!-- 3D Particle Background -->
+  <div id="particle-bg"></div>
+
+  <!-- Content Layer -->
+  <div class="content-layer">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <h1 class="hero-title">蚌埠学院</h1>
+        <p class="hero-subtitle">笃学 重行 修德 立才</p>
+        <p class="hero-desc">安徽省属全日制普通本科院校 · 坐落于淮河之滨</p>
+        <div class="hero-cta">
+          <button class="btn-primary">2026 招生简章</button>
+          <button class="btn-outline">在线咨询</button>
+        </div>
+        <p class="hero-hint">📷 五指张开试试？或者比个✌️？</p>
+      </div>
+    </section>
+
+    <!-- 学校简介 -->
+    <section class="panel" id="about">
+      <div class="glass-card">
+        <h2>学校简介</h2>
+        <p>蚌埠学院是经教育部批准的一所全日制普通本科院校，位于安徽省蚌埠市。学校秉承"笃学、重行、修德、立才"的校训，致力于培养高素质应用型人才。校园占地面积 1200 余亩，建筑面积 40 余万平方米。</p>
+        <div class="stats-row">
+          <div class="stat"><span>48</span>个本科专业</div>
+          <div class="stat"><span>1200+</span>亩校园</div>
+          <div class="stat"><span>15000+</span>在校学生</div>
+          <div class="stat"><span>900+</span>教职工</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 院系专业 -->
+    <section class="panel" id="majors">
+      <div class="glass-card">
+        <h2>院系专业</h2>
+        <div class="majors-grid">
+          <div class="major-item">
+            <div class="major-icon">💻</div>
+            <h3>计算机与信息工程学院</h3>
+            <p>计算机科学与技术 · 软件工程 · 数据科学与大数据技术 · 人工智能</p>
+          </div>
+          <div class="major-item">
+            <div class="major-icon">⚙️</div>
+            <h3>机械工程学院</h3>
+            <p>机械设计制造及其自动化 · 车辆工程 · 材料成型及控制工程</p>
+          </div>
+          <div class="major-item">
+            <div class="major-icon">🔬</div>
+            <h3>化学与环境工程学院</h3>
+            <p>化学工程与工艺 · 应用化学 · 环境工程 · 食品科学与工程</p>
+          </div>
+          <div class="major-item">
+            <div class="major-icon">📊</div>
+            <h3>经济与管理学院</h3>
+            <p>工商管理 · 会计学 · 电子商务 · 物流管理 · 数字经济</p>
+          </div>
+          <div class="major-item">
+            <div class="major-icon">🎨</div>
+            <h3>艺术设计学院</h3>
+            <p>视觉传达设计 · 环境设计 · 数字媒体艺术 · 产品设计</p>
+          </div>
+          <div class="major-item">
+            <div class="major-icon">📚</div>
+            <h3>文学与教育学院</h3>
+            <p>汉语言文学 · 英语 · 学前教育 · 广播电视编导</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 校园生活 -->
+    <section class="panel" id="campus">
+      <div class="glass-card">
+        <h2>校园生活</h2>
+        <div class="campus-grid">
+          <div class="campus-item">
+            <h3>智慧图书馆</h3>
+            <p>馆藏纸质图书 150 万余册，电子资源 24 小时在线</p>
+          </div>
+          <div class="campus-item">
+            <h3>双创中心</h3>
+            <p>大学生创新创业孵化基地，支持每一个奇思妙想</p>
+          </div>
+          <div class="campus-item">
+            <h3>活力社团</h3>
+            <p>60+ 学生社团，涵盖科技、文艺、体育、公益</p>
+          </div>
+          <div class="campus-item">
+            <h3>湖畔食堂</h3>
+            <p>三个学生餐厅，汇聚南北风味</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 招生信息 -->
+    <section class="panel" id="admission">
+      <div class="glass-card">
+        <h2>2026 招生信息</h2>
+        <div class="admission-info">
+          <p>📍 安徽省蚌埠市曹山路 1866 号</p>
+          <p>📞 招生热线：0552-3177007</p>
+          <p>🌐 官网：www.bbc.edu.cn</p>
+          <p>📱 微信公众号：蚌埠学院招生办</p>
+        </div>
+        <button class="btn-primary" style="margin-top:20px;">立即咨询</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>蚌埠学院 © 2026 | 安徽省蚌埠市曹山路 1866 号</p>
+    </footer>
+  </div>
+
+  <!-- Gesture status bar -->
+  <div id="gesture-hint">
+    <span id="hint-text">摄像头未开启</span>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
